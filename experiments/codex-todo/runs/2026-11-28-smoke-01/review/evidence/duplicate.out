@@ -1,0 +1,6 @@
+x 01 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id
+x 02 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id
+x 03 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id
+y 01 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id
+y 02 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id
+y 03 duplicate complete valid row: IntegrityError UNIQUE constraint failed: tasks.id

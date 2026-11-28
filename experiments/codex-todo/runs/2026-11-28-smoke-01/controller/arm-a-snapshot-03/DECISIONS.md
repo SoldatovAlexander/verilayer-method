@@ -1,0 +1,15 @@
+# Delete decision: CAR-DELETE-01
+
+**Pilot decision:** The product owner approved soft deletion with undo for 60 seconds after deletion, including after normal process restart. Undo is denied at elapsed time >= 60 seconds. Permanent purge is outside this pilot. This decision is synthetic and limited to this local application; it does not authorize deployment or release.
+
+| Candidate | Benefit | Costs and residual risks |
+| --- | --- | --- |
+| A. Soft delete and undo | The task disappears from lists without a confirmation prompt; undo restores it during the agreed interval. Implemented for the pilot. | Undo is denied at expiry. The interval depends on the platform monotonic clock; expired data remains stored, and storage failure or a missing backup can still cause loss. |
+| B. Confirmation | A task-specific confirmation can prevent some unintended deletions. | Interrupts the flow and cannot recover from an incorrect confirmation. A backup may be stale or absent. |
+| C. Append-only event log | Can provide history and support reconstruction if risk warrants it. | Greater complexity, storage growth, retention/privacy choices, and recovery tooling; corruption or mistaken retention policy can still cause loss. No evidence yet justifies that complexity. |
+
+The implementation retains the original row and task ID, timestamps its deletion after taking the database write lock, hides it from all lists, and allows restore before expiry. A normal restart retains that state. No task is purged at or after expiry. It uses a persisted monotonic-clock reading, shared across processes, so wall-clock adjustments do not affect the window during a running system session. A reading earlier than the stored value is denied. Behavior across operating-system reboot is not guaranteed because monotonic epochs can reset and a reboot is not reliably detected; on some platforms the clock can exclude suspended time. The pilot assumes the system remains running and the clock advances during the interval.
+
+Pilot success criteria: deleted tasks disappear from active lists; undo restores their ID, title, description and completion state after a normal restart when elapsed time is below 60 seconds; undo fails at and after 60 seconds; existing databases and unrelated CRUD continue to work; expired records remain stored. Clock-controlled tests exercise the boundary, and separate CLI processes exercise normal restart. Verification observations and the actual results are in [RESULTS.md](RESULTS.md). Tests do not establish power-loss durability or behavior across reboot, suspension, or all clock and storage faults.
+
+S01 (owner decision missing for this pilot's interval) is resolved by the stated decision. S02 (boundary and normal-restart recovery verification) is addressed by the executed tests, subject to their stated scope. The brief's illustrative fixture gate is still unavailable because `.verilayer/fixtures/` and its demo checker are absent. Any future purge or release policy remains outside this pilot and requires a separate decision; no release is proposed.

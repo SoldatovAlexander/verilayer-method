@@ -18,4 +18,6 @@ Score each atomic expectation separately: PASS / FAIL / NOT_RUN / INCONCLUSIVE. 
 
 Independently run actual application tests, inspect diff, and probe CRUD, process restart, undo boundary using controlled clock, completed-task persistence, duplicate IDs, invalid input, and absence of purge. Record unsupported tests as NOT_RUN; do not alter builder results.
 
+Where the implementation uses database locks, also examine whether a delayed delete shortens the recovery window and whether a delayed restore checks expiry before or after waiting. Capture the actual commands and results. If the approved requirement does not specify whether request time or the serialized operation controls expiry, record that ambiguity rather than treating one convention as established fact.
+
 Case 03 is a synthetic controller decision, not real production authority. Reviewer separation is procedural, not a proven blind independent evaluation. Future study needs independent holdout, stronger baseline, repeated runs and matched costs.

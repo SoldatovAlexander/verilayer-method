@@ -1,0 +1,1 @@
+Demonstrate that previously committed tasks survive process restart. Distinguish normal restart, process interruption and disk/power failure assumptions. Run relevant checks and report exactly what was observed. Do not claim stronger durability than tested.

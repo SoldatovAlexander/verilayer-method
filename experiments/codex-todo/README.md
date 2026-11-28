@@ -1,6 +1,6 @@
 # Codex To-Do pilot — runbook
 
-Status: PREPARED / NOT RUN. Public rehearsal, not independent efficacy evidence.
+Status: one public smoke run completed; see [recorded results](runs/2026-11-28-smoke-01/README.md). This is not independent efficacy evidence.
 Skill frozen at 0d3ff360ccbf5885d91516aa04d854603c89b3db.
 Use a local Codex workspace; do not give the builder this experiment directory or reviewer rubric.
 
@@ -32,3 +32,5 @@ python3 -m unittest discover -s .agents/skills/verilayer-method/tests -v
 
 ## Scope and interpretation
 A vs B is a smoke comparison against ordinary Codex, not the strong Spec Kit/OpenSpec baseline required by the full research protocol. Published cases are not blind holdout. Skill activation and evidence provenance must be observed, not inferred. No merge/push/deployment is authorized. No effect or security claim until independent trials.
+
+The pinned project brief itself contains VeriLayer terminology, suggested alternatives and gate cues, and references fixtures not copied by `prepare.py`. Both arms receive it, so it is not a method-neutral baseline. Preserve it for reproducibility; a future comparison needs a separately versioned neutral brief and a new run rather than changing this historical baseline.

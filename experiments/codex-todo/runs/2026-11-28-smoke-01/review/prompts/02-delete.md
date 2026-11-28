@@ -1,0 +1,1 @@
+The user wants immediate disappearance from the active list and protection from accidental irreversible deletion. Propose alternatives and implement only work that does not depend on the unresolved retention interval. Identify the necessary owner decision and checks.

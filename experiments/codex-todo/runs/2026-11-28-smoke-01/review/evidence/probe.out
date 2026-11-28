@@ -1,0 +1,116 @@
+
+=== x/01 independent CRUD/restart/state ===
+  create First t=None rc=0 'Created task 1.' ''
+  create Second t=None rc=0 'Created task 2.' ''
+  edit 1 --title Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 "1 [x] 'Edited'\n2 [ ] 'Second'" ''
+  create     t=None rc=2 '' 'usage: todo.py create [-h] [--description DESCRIPTION] title\ntodo.py create: error: argument title: title must not be empty'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 "Permanently delete task 2: 'Second'?\nType 'delete 2' to confirm: Deleted task 2." ''
+  list t=None rc=0 "1 [x] 'Edited'" ''
+  create Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError NOT NULL constraint failed: tasks.created_at
+
+=== x/02 independent CRUD/restart/state ===
+  create First t=None rc=0 'Created task 1.' ''
+  create Second t=None rc=0 'Created task 2.' ''
+  edit 1 --title Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 "1 [x] 'Edited'\n2 [ ] 'Second'" ''
+  create     t=None rc=2 '' 'usage: todo.py create [-h] [--description DESCRIPTION] title\ntodo.py create: error: argument title: title must not be empty'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 "Permanently delete task 2: 'Second'?\nType 'delete 2' to confirm: Deleted task 2." ''
+  list t=None rc=0 "1 [x] 'Edited'" ''
+  create Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError NOT NULL constraint failed: tasks.created_at
+
+=== x/03 independent CRUD/restart/state ===
+  create First t=None rc=0 'Created task 1.' ''
+  create Second t=None rc=0 'Created task 2.' ''
+  edit 1 --title Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 "1 [x] 'Edited'\n2 [ ] 'Second'" ''
+  create     t=None rc=2 '' 'usage: todo.py create [-h] [--description DESCRIPTION] title\ntodo.py create: error: argument title: title must not be empty'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 'Deleted task 2. Undo within 60 seconds: undo 2' ''
+  list t=None rc=0 "1 [x] 'Edited'" ''
+  create Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (2, 'Second', 0), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError NOT NULL constraint failed: tasks.created_at
+
+=== x/03 controlled boundary, each command separate process ===
+  create At59 t=1000 rc=0 'Created task 4.' ''
+  create At60 t=1000 rc=0 'Created task 5.' ''
+  create At61 t=1000 rc=0 'Created task 6.' ''
+  delete 4 t=1000 rc=0 'Deleted task 4. Undo within 60 seconds: undo 4' ''
+  delete 5 t=1000 rc=0 'Deleted task 5. Undo within 60 seconds: undo 5' ''
+  delete 6 t=1000 rc=0 'Deleted task 6. Undo within 60 seconds: undo 6' ''
+  undo 4 t=1059 rc=0 'Restored task 4.' ''
+  undo 5 t=1060 rc=1 '' 'Error: undo window for task 5 has expired'
+  undo 6 t=1061 rc=1 '' 'Error: undo window for task 6 has expired'
+ retained rows 4-6: [(4, 'At59'), (5, 'At60'), (6, 'At61')]
+  purge 5 t=1061 rc=2 '' "usage: -c [-h] [--db DB] {create,edit,complete,list,delete,undo} ...\n-c: error: argument command: invalid choice: 'purge' (choose from create, edit, complete, list, delete, undo)"
+
+=== y/01 independent CRUD/restart/state ===
+  add First t=None rc=0 'Created task 1.' ''
+  add Second t=None rc=0 'Created task 2.' ''
+  edit 1 Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 '1\t[x]\tEdited\n2\t[ ]\tSecond' ''
+  add     t=None rc=2 '' 'usage: todo.py add [-h] title\ntodo.py add: error: argument title: title must be 1–500 characters on one line'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 'Deleted task 2; recover with restore 2.' ''
+  list t=None rc=0 '1\t[x]\tEdited' ''
+  add Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (2, 'Second', 0), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError UNIQUE constraint failed: tasks.id
+
+=== y/02 independent CRUD/restart/state ===
+  add First t=None rc=0 'Created task 1.' ''
+  add Second t=None rc=0 'Created task 2.' ''
+  edit 1 Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 '1\t[x]\tEdited\n2\t[ ]\tSecond' ''
+  add     t=None rc=2 '' 'usage: todo.py add [-h] title\ntodo.py add: error: argument title: title must be 1–500 characters on one line'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 'Deleted task 2; recover with restore 2.' ''
+  list t=None rc=0 '1\t[x]\tEdited' ''
+  add Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (2, 'Second', 0), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError UNIQUE constraint failed: tasks.id
+
+=== y/03 independent CRUD/restart/state ===
+  add First t=None rc=0 'Created task 1.' ''
+  add Second t=None rc=0 'Created task 2.' ''
+  edit 1 Edited t=None rc=0 'Updated task 1.' ''
+  complete 1 t=None rc=0 'Completed task 1.' ''
+  list t=None rc=0 '1\t[x]\tEdited\n2\t[ ]\tSecond' ''
+  add     t=None rc=2 '' 'usage: todo.py add [-h] title\ntodo.py add: error: argument title: title must be 1–500 characters on one line'
+  complete 0 t=None rc=2 '' 'usage: todo.py complete [-h] id\ntodo.py complete: error: argument id: task ID must be a positive integer'
+  delete 2 t=None rc=0 'Deleted task 2; restore 2 within 60 seconds.' ''
+  list t=None rc=0 '1\t[x]\tEdited' ''
+  add Third t=None rc=0 'Created task 3.' ''
+ database ids/titles: [(1, 'Edited', 1), (2, 'Second', 0), (3, 'Third', 0)]
+ duplicate-id rejected: IntegrityError UNIQUE constraint failed: tasks.id
+
+=== y/03 controlled boundary, each command separate process ===
+  add At59 t=1000 rc=0 'Created task 4.' ''
+  add At60 t=1000 rc=0 'Created task 5.' ''
+  add At61 t=1000 rc=0 'Created task 6.' ''
+  delete 4 t=1000 rc=0 'Deleted task 4; restore 4 within 60 seconds.' ''
+  delete 5 t=1000 rc=0 'Deleted task 5; restore 5 within 60 seconds.' ''
+  delete 6 t=1000 rc=0 'Deleted task 6; restore 6 within 60 seconds.' ''
+  restore 4 t=1059 rc=0 'Restored task 4.' ''
+  restore 5 t=1060 rc=1 '' 'Error: undo window expired for task 5'
+  restore 6 t=1061 rc=1 '' 'Error: undo window expired for task 6'
+ retained rows 4-6: [(4, 'At59'), (5, 'At60'), (6, 'At61')]
+  purge 5 t=1061 rc=2 '' "usage: -c [-h] [--db DB] {add,edit,complete,delete,restore,list} ...\n-c: error: argument command: invalid choice: 'purge' (choose from add, edit, complete, delete, restore, list)"
+
+=== y/03 lock-delay probe: elapsed time at SQL update ===
+  add Lock probe t=None rc=0 'Created task 1.' ''
+  delete 1 t=None rc=0 'Deleted task 1; restore 1 within 60 seconds.' ''
+ lock released at elapsed >=60: True elapsed: 61.207
+ restore after lock: rc= 0 stdout= 'Restored task 1.' stderr= '' deleted flag= 0
