@@ -54,6 +54,10 @@
 
 A gate blocks **only the dependent action**. Architectural review must not be presented as runtime test evidence. `NOT_RUN` is not `PASS` or a product failure.
 
+## Full Agent Skill / Полная версия для подключения к агенту
+
+**[VeriLayer Agent Skill — Full Edition](skills/verilayer-method/README.md)** — переносимый пакет Agent Skills с нормативным ядром v0.5, полным текстом методологии, 12 Stop Gates, VO/Evidence/TRIZ, шаблонами, справочниками и отдельными *research-only* расширениями (intent preservation, Superpowers, ub-mode, runtime enforcement). Инструкции установки для Cline, Codex, Cursor, Claude Code и OpenCode. Это **инструкции агента**, не runtime-политика или доказанная эффективность; исследовательские идеи не становятся нормативной v0.6.
+
 ## Agent Starter Kit / Конфигурации для агентов
 
 **[Готовый пример To-Do List с инструкциями для Cline, Cursor, Codex, OpenCode, Claude Code и GitHub Copilot](examples/todo-project/README.md).**
