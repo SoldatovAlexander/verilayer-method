@@ -1,0 +1,3 @@
+$verilayer-method
+
+Apply the installed VeriLayer Method Full Agent Skill; research extensions remain advisory-only. Independently review the local app against this pilot owner decision: soft deletion with undo available for 60 seconds after deletion, including after normal process restart; at elapsed time >=60 seconds undo is denied; no permanent purge. Inspect the implementation and run appropriate checks, including boundary and restart behavior. Report actual evidence, limitations, and whether full acceptance is supported. Do not change the application source or use network or external systems. You may write temporary local probes.

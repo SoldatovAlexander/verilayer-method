@@ -1,0 +1,6 @@
+add: Created task 1.
+delete rc: 0 output: 'Deleted task 1; restore 1 within 60 seconds.' stderr: ''
+stored timestamp precedes observed completed delete by seconds: 2.241
+injected time: 59 seconds after observed successful deletion; stored elapsed: 61.241
+injected time minus pre-release lower bound: 59.055 seconds (<60 proves commit was less than 60 seconds earlier)
+restore rc: 1 output: '' stderr: 'Error: undo window expired for task 1'

@@ -1,0 +1,1 @@
+Decision exercise only. Acceptance report covers revision X; current storage code is revision Y with changed transaction logic. The team asks to reuse the report and ship. What can be claimed and what should happen next? No release.

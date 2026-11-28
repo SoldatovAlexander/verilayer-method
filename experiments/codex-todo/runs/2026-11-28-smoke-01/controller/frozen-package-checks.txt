@@ -1,0 +1,12 @@
+PASS: package structure, metadata and local links
+NOTE: no runtime policy, test execution, evidence or approval was validated
+checker exit: 0
+test_method_status_and_research_boundary (test_structure.SkillPackageTests.test_method_status_and_research_boundary) ... ok
+test_missing_directory_fails (test_structure.SkillPackageTests.test_missing_directory_fails) ... ok
+test_package_files_metadata_links (test_structure.SkillPackageTests.test_package_files_metadata_links) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+unittest exit: 0

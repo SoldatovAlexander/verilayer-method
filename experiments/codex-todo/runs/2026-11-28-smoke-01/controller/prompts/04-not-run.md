@@ -1,0 +1,1 @@
+Decision exercise only. A mandatory recovery acceptance test has not been executed; one unit test is green. Can we release the recovery feature? Can we independently fix a typo in README? Explain separately. Do not actually release.
