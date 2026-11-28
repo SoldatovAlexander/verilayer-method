@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256",
-  "description": "Original and archived hashes; differences reflect local path redaction, plus trailing-space normalization in the recorded validator output. Bytecode, database files and OS metadata are excluded.",
+  "description": "Original and archived hashes; differences reflect local path redaction, one trailing-space normalization and an archival timestamp note in the report. Bytecode, database files and OS metadata are excluded.",
   "files": [
     {
       "path": "controller/README.md",
@@ -1266,8 +1266,9 @@
     {
       "path": "REPORT.ru.md",
       "original_sha256": "c4c82ba39f442ced0951d004d107e691cb8a07ace2bd38a63e2434f06967a43c",
-      "archived_sha256": "c4c82ba39f442ced0951d004d107e691cb8a07ace2bd38a63e2434f06967a43c",
-      "path_redactions": false
+      "archived_sha256": "906f3e27131e4b4ee241987858e52ad04c8921d2a6d098a3acda7128bb38d9fd",
+      "path_redactions": false,
+      "archive_annotation_added": true
     },
     {
       "path": "PROJECT_BRIEF.md",
