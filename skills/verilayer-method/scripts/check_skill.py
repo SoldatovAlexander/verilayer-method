@@ -54,6 +54,8 @@ def validate(root: Path):
                 problems.append("SKILL.md: missing description")
             elif len(desc.group(1)) > 1024:
                 problems.append("SKILL.md: description exceeds 1024 characters")
+            elif not desc.group(1).lstrip().startswith(("'", '"')) and re.search(r":(?:\s|$)", desc.group(1)):
+                problems.append("SKILL.md: unquoted description contains a YAML mapping separator")
         for essential in ["S01", "S12", "NOT_RUN", "WAIVED", "L0", "L5"]:
             if essential not in body:
                 problems.append("SKILL.md: missing core anchor " + essential)
@@ -78,8 +80,8 @@ def main():
         for error in errors:
             print("ERROR:", error, file=sys.stderr)
         return 1
-    print("PASS: package structure, metadata and local links")
-    print("NOTE: no runtime policy, test execution, evidence or approval was validated")
+    print("PASS: package structure, basic metadata checks and local links")
+    print("NOTE: this is not a full YAML validator; no runtime policy, test execution, evidence or approval was validated")
     return 0
 
 if __name__ == "__main__":

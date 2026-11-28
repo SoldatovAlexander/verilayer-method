@@ -1,8 +1,7 @@
 ---
 name: verilayer-method
-description: Apply VeriLayer Method v0.5 in AI-assisted software engineering. Use for requirements, architecture, implementation, review, debugging, or release decisions when working under VeriLayer: L0-L5, Design-Verifiability, Verification Obligations, evidence provenance, TRIZ/CAR, scoped Stop Gates S01-S12, risk profiles and auditable handoffs.
+description: Apply VeriLayer Method v0.5 in AI-assisted software engineering when the user or project requests VeriLayer, including requirements, design, implementation, verification, review and release decisions.
 license: CC-BY-4.0
-compatibility: "Agent Skills compatible coding agent with filesystem access; Python optional. Not a trusted authorization or policy enforcement runtime."
 metadata:
   author: Alexander Soldatov
   methodology-version: "0.5"
@@ -45,6 +44,8 @@ Use when the user invokes VeriLayer, the project config requests it, or a user e
 - **L5 Integrated system:** integration/E2E, recovery, operations and user acceptance.
 
 For each consequential claim, design a test or review that could **disprove** it *at the level of that claim*. Design and its verifiability evolve together. Before executable code/interfaces exist, plan oracles and scenarios; do not claim runtime tests. An L1 review cannot establish an L5 property.
+
+For time-limited storage operations, consider whether transaction boundaries or lock waits affect when a deadline starts or is checked. Clarify ambiguous timing semantics and test relevant delays alongside ordinary boundary cases.
 
 ### Material contradictions and TRIZ
 
