@@ -82,6 +82,10 @@ See [exact triggers/modes](references/GATES-AND-EVIDENCE.md). A failure blocks *
 
 **Risk depth:** Lite: brief intent + essential VO + scoped gate. Standard: ADR/contracts, VO, traceability, reviewed decisions. Critical: threat/failure analysis, stronger provenance, independent review, authorized owner and tool-level guardrails.
 
+## Progress updates
+
+Work through individual files and steps within a task block without announcing each one. When moving between blocks, give one concise update about new results and the next block; do not repeat unchanged plans, file lists or continuation messages. Report a blocker, material change or required decision promptly, and answer direct status questions. Follow any higher-priority instructions on progress reporting.
+
 ## Research-only advisers
 
 Full Edition **includes but does not adopt** proposals for intent preservation, Superpowers-inspired intent/task handoff and skill behavior testing, ub-mode-inspired premise challenge and L4 quality evidence, and SpaceAI Guard-inspired execution contracts/enforcement evidence. Consult [RESEARCH-PROFILES.md](references/RESEARCH-PROFILES.md). Keep all proposals explicitly **RESEARCH ONLY / NOT ADOPTED / NOT TESTED**, never invent S13, and never claim security enforcement. Advisory research may be discussed when relevant; experimental records/controls require explicit project choice, are not defaults or substitutes for v0.5.
